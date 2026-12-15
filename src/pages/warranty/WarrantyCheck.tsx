@@ -77,7 +77,7 @@ export default function WarrantyCheck() {
             </p>
 
             <form onSubmit={handleCheck} className="space-y-4">
-              <div className="flex gap-3">
+              <div className="flex flex-col gap-3 sm:flex-row">
                 <div className="flex-1 relative">
                   <Hash className="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400" />
                   <input
@@ -85,14 +85,14 @@ export default function WarrantyCheck() {
                     required
                     value={serialNumber}
                     onChange={(e) => setSerialNumber(e.target.value)}
-                    className="w-full pl-12 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-600 focus:border-transparent text-lg"
+                    className="w-full min-w-0 rounded-lg border border-gray-300 py-3 pl-12 pr-4 text-base focus:border-transparent focus:ring-2 focus:ring-blue-600 sm:text-lg"
                     placeholder="e.g. P2G-LV-2026-001234"
                   />
                 </div>
                 <Button
                   type="submit"
                   disabled={isChecking}
-                  className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 text-lg disabled:opacity-50"
+                  className="w-full justify-center bg-blue-600 px-6 py-3 text-lg text-white hover:bg-blue-700 disabled:opacity-50 sm:w-auto sm:px-8"
                 >
                   {isChecking ? "Checking..." : "Check Status"}
                 </Button>

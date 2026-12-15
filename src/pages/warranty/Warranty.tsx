@@ -191,7 +191,7 @@ export default function Warranty() {
             </p>
           </div>
 
-          <div className="grid md:grid-cols-5 gap-6">
+          <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-6">
             {claimProcess.map((step, index) => (
               <div key={index} className="relative">
                 <div className="bg-white border border-gray-200 rounded-lg p-6 hover:shadow-lg transition-shadow duration-300 h-full">
@@ -213,7 +213,7 @@ export default function Warranty() {
       {/* Important Information */}
       <section className="py-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-gradient-to-br from-amber-50 to-orange-50 border-2 border-amber-200 rounded-lg p-8">
+          <div className="rounded-lg border-2 border-amber-200 bg-gradient-to-br from-amber-50 to-orange-50 p-5 sm:p-8">
             <div className="flex gap-4 mb-6">
               <Clock className="w-8 h-8 text-amber-600 flex-shrink-0" />
               <div>
@@ -222,24 +222,24 @@ export default function Warranty() {
                   Please read these important warranty terms and conditions:
                 </p>
                 <ul className="space-y-3 text-gray-700">
-                  <li className="flex gap-3">
-                    <span className="font-semibold min-w-[120px]">Registration:</span>
+                  <li className="flex flex-col gap-1 sm:flex-row sm:gap-3">
+                    <span className="font-semibold sm:min-w-[120px]">Registration:</span>
                     <span>Warranty must be registered within 30 days of installation to be valid.</span>
                   </li>
-                  <li className="flex gap-3">
-                    <span className="font-semibold min-w-[120px]">Installation:</span>
+                  <li className="flex flex-col gap-1 sm:flex-row sm:gap-3">
+                    <span className="font-semibold sm:min-w-[120px]">Installation:</span>
                     <span>Must be installed by Power2Go certified professionals for warranty to apply.</span>
                   </li>
-                  <li className="flex gap-3">
-                    <span className="font-semibold min-w-[120px]">Maintenance:</span>
+                  <li className="flex flex-col gap-1 sm:flex-row sm:gap-3">
+                    <span className="font-semibold sm:min-w-[120px]">Maintenance:</span>
                     <span>Annual professional servicing required to maintain warranty validity.</span>
                   </li>
-                  <li className="flex gap-3">
-                    <span className="font-semibold min-w-[120px]">Transferability:</span>
+                  <li className="flex flex-col gap-1 sm:flex-row sm:gap-3">
+                    <span className="font-semibold sm:min-w-[120px]">Transferability:</span>
                     <span>Warranty is transferable to new owners with proper documentation.</span>
                   </li>
-                  <li className="flex gap-3">
-                    <span className="font-semibold min-w-[120px]">Response Time:</span>
+                  <li className="flex flex-col gap-1 sm:flex-row sm:gap-3">
+                    <span className="font-semibold sm:min-w-[120px]">Response Time:</span>
                     <span>Residential: 48-72 hours, Commercial: 24-48 hours, Industrial: 4-24 hours.</span>
                   </li>
                 </ul>
@@ -272,7 +272,7 @@ export default function Warranty() {
               <div className="text-blue-100">support@power2go.energy</div>
             </div>
           </div>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <div className="flex flex-col justify-center gap-4 sm:flex-row sm:flex-wrap">
             <Link to="/claims">
               <Button className="bg-white/10 text-white hover:bg-white/20 px-8 py-6 text-lg">
                 File a Claim
@@ -284,7 +284,7 @@ export default function Warranty() {
               </Button>
             </Link>
             <Link to="/contact">
-              <Button variant="outline" className="border-white text-white hover:bg-white/10 px-8 py-6 text-lg">
+              <Button variant="outline" className="border-white text-white hover:bg-white/10 px-4 py-6 text-sm sm:px-8 sm:text-lg">
                 Download Warranty Terms
               </Button>
             </Link>

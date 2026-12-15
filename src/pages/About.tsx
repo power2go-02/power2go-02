@@ -67,9 +67,9 @@ export default function About() {
       <section className="relative h-[400px] bg-gradient-to-br from-blue-600 to-cyan-600 text-white">
         <div className="absolute inset-0 bg-black/20" />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex flex-col justify-center">
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4 flex items-center gap-4">
+          <h1 className="mb-4 flex flex-col items-start gap-2 text-3xl font-bold sm:flex-row sm:items-center sm:gap-4 md:text-5xl lg:text-6xl">
             {content.title}
-            {siteLogo && <img src={siteLogo} alt="Power2Go" className="h-16 md:h-20 ml-[-12px] object-contain" />}
+            {siteLogo && <img src={siteLogo} alt="Power2Go" className="h-10 object-contain sm:h-16 md:h-20" />}
           </h1>
           <p className="text-xl md:text-2xl text-blue-50 max-w-3xl">
             {content.description}

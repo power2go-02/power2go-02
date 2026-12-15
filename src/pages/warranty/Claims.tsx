@@ -185,7 +185,7 @@ export default function Claims() {
       {/* Claim Form Section */}
       <section className="py-16 md:py-24">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-white border-2 border-gray-200 rounded-lg p-8 shadow-lg">
+          <div className="rounded-lg border-2 border-gray-200 bg-white p-5 shadow-lg sm:p-8">
             <div className="mb-8">
               <h2 className="text-3xl font-bold text-gray-900 mb-2">
                 Warranty Claim Form
@@ -267,7 +267,7 @@ export default function Claims() {
                         Warranty / Serial Number *
                       </div>
                     </label>
-                    <div className="flex gap-2">
+                    <div className="flex min-w-0 flex-col gap-2 sm:flex-row">
                       <input
                         type="text"
                         id="warrantyNumber"
@@ -277,14 +277,14 @@ export default function Claims() {
                           setFormData({ ...formData, warrantyNumber: e.target.value });
                           setIsWarrantyVerified(false);
                         }}
-                        className="flex-1 px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                        className="w-full min-w-0 flex-1 rounded-lg border border-gray-300 px-4 py-3 focus:border-transparent focus:ring-2 focus:ring-blue-500"
                         placeholder="e.g., P2G-LV-2026-001234"
                       />
                       <Button
                         type="button"
                         onClick={handleVerifyWarranty}
                         disabled={isVerifying}
-                        className={`px-4 py-3 text-white font-medium ${
+                        className={`w-full shrink-0 justify-center px-4 py-3 font-medium text-white sm:w-auto ${
                           isWarrantyVerified
                             ? "bg-green-600 hover:bg-green-700"
                             : "bg-blue-600 hover:bg-blue-700"

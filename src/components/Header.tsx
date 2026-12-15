@@ -119,70 +119,66 @@ export function Header() {
         </div>
       )}
 
-      {/* Mobile Menu Overlay */}
       {mobileMenuOpen && (
-        <div 
-          className="fixed inset-0 bg-black/50 z-[60] lg:hidden"
-          onClick={() => setMobileMenuOpen(false)}
-        />
-      )}
-
-      {/* Mobile Navigation Sidebar */}
-      <div
-        className={`
-          lg:hidden fixed top-0 bottom-0 right-0 bg-white shadow-2xl transition-transform duration-300 ease-in-out w-full
-          ${mobileMenuOpen ? 'translate-x-0' : 'translate-x-full'}
-        `}
-        style={{ 
-          zIndex: 61
-        }}
-      >
-        {/* Sidebar Header */}
-        <div className="flex items-center justify-between p-4 border-b border-gray-200">
-          <h2 className="text-lg font-bold text-gray-900">{navigation.menuLabel}</h2>
-          <Button 
-            variant="ghost" 
-            size="icon"
+        <>
+          <div
+            className="fixed inset-0 z-[60] bg-black/50 lg:hidden"
             onClick={() => setMobileMenuOpen(false)}
+          />
+          <div
+            id="mobile-navigation"
+            className="fixed inset-y-0 right-0 z-[61] w-full bg-white shadow-2xl lg:hidden"
           >
-            <X className="h-5 w-5" />
-          </Button>
-        </div>
+            <div className="flex items-center justify-between border-b border-gray-200 p-4">
+              <h2 className="text-lg font-bold text-gray-900">{navigation.menuLabel}</h2>
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={() => setMobileMenuOpen(false)}
+                aria-label="Close menu"
+              >
+                <X className="h-5 w-5" />
+              </Button>
+            </div>
 
-        {/* Sidebar Content */}
-        <nav className="px-4 py-4 space-y-1 overflow-y-auto" style={{ height: 'calc(100vh - 65px)' }}>
-          {navigationItems.map((item) => (
-            <Link
-              key={item.to}
-              to={item.to}
-              className="block px-4 py-3 text-gray-700 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition-colors font-medium"
-              onClick={() => setMobileMenuOpen(false)}
+            <nav
+              aria-label="Mobile navigation"
+              className="space-y-1 overflow-y-auto px-4 py-4"
+              style={{ height: "calc(100vh - 65px)" }}
             >
-              {item.label}
-            </Link>
-          ))}
+              {navigationItems.map((item) => (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  className="block rounded-lg px-4 py-3 font-medium text-gray-700 transition-colors hover:bg-blue-50 hover:text-blue-600"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  {item.label}
+                </Link>
+              ))}
 
-          {/* Mobile action buttons */}
-          <div className="pt-4 border-t border-gray-200 space-y-2">
-            <button 
-              type="button"
-              className="flex items-center w-full px-4 py-3 text-gray-700 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition-colors"
-              onClick={() => { setSearchOpen(true); setMobileMenuOpen(false); }}
-            >
-              <Search className="h-5 w-5 mr-3" />
-              <span className="font-medium">{navigation.searchLabel}</span>
-            </button>
-            <Link 
-              to="/profile"
-              className="flex items-center w-full px-4 py-3 text-gray-700 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition-colors"
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              <User className="h-5 w-5 mr-3" />
-              <span className="font-medium">{navigation.accountLabel}</span>
-            </Link>
+              <div className="space-y-2 border-t border-gray-200 pt-4">
+                <button
+                  type="button"
+                  className="flex w-full items-center rounded-lg px-4 py-3 text-gray-700 transition-colors hover:bg-blue-50 hover:text-blue-600"
+                  onClick={() => { setSearchOpen(true); setMobileMenuOpen(false); }}
+                >
+                  <Search className="mr-3 h-5 w-5" />
+                  <span className="font-medium">{navigation.searchLabel}</span>
+                </button>
+                <Link
+                  to="/profile"
+                  className="flex w-full items-center rounded-lg px-4 py-3 text-gray-700 transition-colors hover:bg-blue-50 hover:text-blue-600"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  <User className="mr-3 h-5 w-5" />
+                  <span className="font-medium">{navigation.accountLabel}</span>
+                </Link>
+              </div>
+            </nav>
           </div>
-        </nav>
-      </div>
+        </>
+      )}
     </header>
   );
 }

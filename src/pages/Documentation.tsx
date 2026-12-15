@@ -112,7 +112,7 @@ export default function Documentation() {
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex flex-col justify-center">
           <div className="flex items-center gap-4 mb-4">
             <Book className="w-12 h-12 md:w-16 md:h-16" />
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold">{content.title}</h1>
+            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold">{content.title}</h1>
           </div>
           <p className="text-xl md:text-2xl text-blue-50 max-w-3xl">
             {content.description}
@@ -161,13 +161,13 @@ export default function Documentation() {
             {documentSections.map((section, index) => (
               <div
                 key={index}
-                className="bg-white border border-gray-200 rounded-lg p-8 hover:shadow-lg transition-shadow duration-300"
+                className="min-w-0 rounded-lg border border-gray-200 bg-white p-5 transition-shadow duration-300 hover:shadow-lg sm:p-8"
               >
                 <div className="flex items-start gap-4 mb-6">
                   <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0">
                     <section.icon className="w-6 h-6 text-blue-600" />
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <h3 className="text-2xl font-bold text-gray-900 mb-2">{section.title}</h3>
                     <p className="text-gray-600">{section.description}</p>
                   </div>
@@ -177,12 +177,12 @@ export default function Documentation() {
                   {section.documents.map((doc, docIndex) => (
                     <div
                       key={docIndex}
-                      className="flex items-center justify-between p-3 bg-gray-50 rounded-lg hover:bg-blue-50 transition-colors group"
+                      className="group flex min-w-0 items-center justify-between gap-2 rounded-lg bg-gray-50 p-3 transition-colors hover:bg-blue-50"
                     >
-                      <div className="flex items-center gap-3">
+                      <div className="flex min-w-0 items-center gap-3">
                         <FileText className="w-5 h-5 text-gray-400 group-hover:text-blue-600" />
-                        <div>
-                          <div className="font-medium text-gray-900">{doc.name}</div>
+                        <div className="min-w-0">
+                          <div className="break-words font-medium text-gray-900">{doc.name}</div>
                           <div className="text-sm text-gray-500">
                             {doc.format} • {doc.size}
                           </div>
@@ -191,7 +191,7 @@ export default function Documentation() {
                       <Button
                         variant="ghost"
                         size="sm"
-                        className="opacity-0 group-hover:opacity-100 transition-opacity"
+                        className="shrink-0 transition-opacity"
                         onClick={() => {
                           if (doc.name === "Residential System User Manual") {
                             setShowResidentialOptions(true);

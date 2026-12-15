@@ -66,7 +66,7 @@ export default function Support() {
             {supportChannels.map((channel, index) => (
               <div
                 key={index}
-                className="bg-white border border-gray-200 rounded-lg p-8 hover:shadow-xl transition-shadow duration-300 text-center"
+                className="min-w-0 rounded-lg border border-gray-200 bg-white p-5 text-center transition-shadow duration-300 hover:shadow-xl sm:p-8"
               >
                 <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-6">
                   {channel.kind === "phone" ? <Phone className="w-8 h-8 text-blue-600" /> : channel.kind === "email" ? <Mail className="w-8 h-8 text-blue-600" /> : <MessageCircle className="w-8 h-8 text-blue-600" />}
@@ -77,7 +77,7 @@ export default function Support() {
                 <p className="text-gray-600 mb-4">
                   {channel.description}
                 </p>
-                <div className="text-lg font-semibold text-blue-600 mb-2">
+                <div className="mb-2 break-words text-lg font-semibold text-blue-600">
                   {channel.detail}
                 </div>
                 <div className="flex items-center justify-center text-sm text-gray-500">

@@ -192,16 +192,16 @@ export default function InstallationGuidance() {
             {installationSteps.map((step, index) => (
               <div
                 key={index}
-                className="bg-white border border-gray-200 rounded-lg p-8 hover:shadow-lg transition-shadow duration-300"
+                className="min-w-0 rounded-lg border border-gray-200 bg-white p-4 transition-shadow duration-300 hover:shadow-lg sm:p-8"
               >
-                <div className="flex gap-6">
+                <div className="flex min-w-0 gap-4 sm:gap-6">
                   <div className="flex-shrink-0">
-                    <div className="w-16 h-16 bg-blue-600 rounded-full flex items-center justify-center text-white text-2xl font-bold">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-full bg-blue-600 text-xl font-bold text-white sm:h-16 sm:w-16 sm:text-2xl">
                       {step.step}
                     </div>
                   </div>
-                  <div className="flex-1">
-                    <h3 className="text-2xl font-bold text-gray-900 mb-2">{step.title}</h3>
+                  <div className="min-w-0 flex-1">
+                    <h3 className="mb-2 text-xl font-bold text-gray-900 sm:text-2xl">{step.title}</h3>
                     <p className="text-gray-600 mb-4">{step.description}</p>
                     <ul className="space-y-2">
                       {step.items.map((item, itemIndex) => (
