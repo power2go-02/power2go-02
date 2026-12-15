@@ -32,6 +32,8 @@ import {
   ChevronDown,
   ChevronUp,
   Crop,
+  ZoomIn,
+  ZoomOut,
 } from "lucide-react";
 import { useSearchParams } from "react-router";
 
@@ -1369,18 +1371,45 @@ function ProductImageCropper({
   }, [file]);
 
   const cropSize = image
-    ? (() => {
+    ? zoom >= 1
+      ? (() => {
         const baseWidth = Math.min(image.naturalWidth, image.naturalHeight * (4 / 3));
         const width = baseWidth / zoom;
         return { width, height: width * (3 / 4) };
       })()
+      : null
     : null;
 
   useEffect(() => {
     const canvas = canvasRef.current;
     const context = canvas?.getContext("2d");
-    if (!canvas || !context || !image || !center || !cropSize) return;
+    if (!canvas || !context || !image) return;
 
+    canvas.width = 800;
+    canvas.height = 600;
+    context.clearRect(0, 0, canvas.width, canvas.height);
+
+    if (zoom < 1) {
+      context.fillStyle = "#f3f4f6";
+      context.fillRect(0, 0, canvas.width, canvas.height);
+      const fitScale = Math.min(
+        canvas.width / image.naturalWidth,
+        canvas.height / image.naturalHeight
+      );
+      const scale = fitScale * zoom;
+      const width = image.naturalWidth * scale;
+      const height = image.naturalHeight * scale;
+      context.drawImage(
+        image,
+        (canvas.width - width) / 2,
+        (canvas.height - height) / 2,
+        width,
+        height
+      );
+      return;
+    }
+
+    if (!center || !cropSize) return;
     const sourceX = Math.max(
       0,
       Math.min(image.naturalWidth - cropSize.width, center.x - cropSize.width / 2)
@@ -1389,9 +1418,6 @@ function ProductImageCropper({
       0,
       Math.min(image.naturalHeight - cropSize.height, center.y - cropSize.height / 2)
     );
-    canvas.width = 800;
-    canvas.height = 600;
-    context.clearRect(0, 0, canvas.width, canvas.height);
     context.drawImage(
       image,
       sourceX,
@@ -1403,7 +1429,7 @@ function ProductImageCropper({
       canvas.width,
       canvas.height
     );
-  }, [image, center, cropSize]);
+  }, [image, center, cropSize, zoom]);
 
   function handlePointerMove(event: React.PointerEvent<HTMLCanvasElement>) {
     const previous = dragRef.current;
@@ -1429,33 +1455,56 @@ function ProductImageCropper({
   }
 
   async function handleApply() {
-    if (!image || !center || !cropSize || processing || uploading) return;
+    if (!image || processing || uploading) return;
+    if (zoom >= 1 && (!center || !cropSize)) return;
     setProcessing(true);
     try {
-      const sourceX = Math.max(
-        0,
-        Math.min(image.naturalWidth - cropSize.width, center.x - cropSize.width / 2)
-      );
-      const sourceY = Math.max(
-        0,
-        Math.min(image.naturalHeight - cropSize.height, center.y - cropSize.height / 2)
-      );
       const output = document.createElement("canvas");
-      output.width = Math.min(2400, Math.round(cropSize.width));
-      output.height = Math.round(output.width * (3 / 4));
       const context = output.getContext("2d");
       if (!context) throw new Error("Could not prepare the cropped image.");
-      context.drawImage(
-        image,
-        sourceX,
-        sourceY,
-        cropSize.width,
-        cropSize.height,
-        0,
-        0,
-        output.width,
-        output.height
-      );
+
+      if (zoom < 1) {
+        output.width = 1600;
+        output.height = 1200;
+        context.fillStyle = "#f3f4f6";
+        context.fillRect(0, 0, output.width, output.height);
+        const fitScale = Math.min(
+          output.width / image.naturalWidth,
+          output.height / image.naturalHeight
+        );
+        const scale = fitScale * zoom;
+        const width = image.naturalWidth * scale;
+        const height = image.naturalHeight * scale;
+        context.drawImage(
+          image,
+          (output.width - width) / 2,
+          (output.height - height) / 2,
+          width,
+          height
+        );
+      } else {
+        output.width = Math.min(2400, Math.round(cropSize!.width));
+        output.height = Math.round(output.width * (3 / 4));
+        const sourceX = Math.max(
+          0,
+          Math.min(image.naturalWidth - cropSize!.width, center!.x - cropSize!.width / 2)
+        );
+        const sourceY = Math.max(
+          0,
+          Math.min(image.naturalHeight - cropSize!.height, center!.y - cropSize!.height / 2)
+        );
+        context.drawImage(
+          image,
+          sourceX,
+          sourceY,
+          cropSize!.width,
+          cropSize!.height,
+          0,
+          0,
+          output.width,
+          output.height
+        );
+      }
       const blob = await new Promise<Blob | null>((resolve) =>
         output.toBlob(resolve, "image/webp", 0.9)
       );
@@ -1530,16 +1579,55 @@ function ProductImageCropper({
                 <span>Zoom</span>
                 <span>{zoom.toFixed(1)}×</span>
               </span>
-              <input
-                type="range"
-                min="1"
-                max="3"
-                step="0.05"
-                value={zoom}
-                onChange={(event) => setZoom(Number(event.target.value))}
-                className="w-full accent-blue-600"
-                disabled={!image || uploading || processing}
-              />
+              <div className="flex items-center gap-3">
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="icon"
+                  className="h-9 w-9 shrink-0"
+                  onClick={() => setZoom((current) => Math.max(0.5, current - 0.1))}
+                  disabled={!image || uploading || processing || zoom <= 0.5}
+                  aria-label="Zoom out"
+                  title="Zoom out"
+                >
+                  <ZoomOut className="h-4 w-4" />
+                </Button>
+                <input
+                  type="range"
+                  min="0.5"
+                  max="3"
+                  step="0.05"
+                  value={zoom}
+                  onChange={(event) => setZoom(Number(event.target.value))}
+                  className="w-full accent-blue-600"
+                  disabled={!image || uploading || processing}
+                  aria-label="Image zoom"
+                />
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="icon"
+                  className="h-9 w-9 shrink-0"
+                  onClick={() => setZoom((current) => Math.min(3, current + 0.1))}
+                  disabled={!image || uploading || processing || zoom >= 3}
+                  aria-label="Zoom in"
+                  title="Zoom in"
+                >
+                  <ZoomIn className="h-4 w-4" />
+                </Button>
+              </div>
+              <div className="flex justify-between text-xs text-gray-500">
+                <span>Zoom out</span>
+                <button
+                  type="button"
+                  className="font-medium text-blue-600 hover:text-blue-700"
+                  onClick={() => setZoom(1)}
+                  disabled={!image || uploading || processing}
+                >
+                  Reset
+                </button>
+                <span>Zoom in</span>
+              </div>
             </label>
           </>
         )}
