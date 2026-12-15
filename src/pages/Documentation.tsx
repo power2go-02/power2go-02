@@ -26,7 +26,7 @@ export default function Documentation() {
         "- Troubleshooting Guide",
         "- Warranty Information",
         "",
-        "For more information, visit www.power2go.energy",
+        `For more information, visit ${window.location.origin}`,
         "Contact: support@power2go.energy",
         `© ${new Date().getFullYear()} Power2Go. All rights reserved.`,
       ];

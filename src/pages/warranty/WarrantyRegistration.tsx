@@ -24,7 +24,7 @@ export default function WarrantyRegistration() {
   const [isChecking, setIsChecking] = useState(false);
   const [warrantyData, setWarrantyData] = useState<any | null>(null);
 
-  const GOOGLE_SCRIPT_URL = import.meta.env.VITE_GOOGLE_SCRIPT_URL || "";
+  const GOOGLE_SCRIPT_URL = import.meta.env.VITE_GOOGLE_SCRIPT_URL?.trim() || "";
 
   const handleCheckWarranty = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -52,6 +52,11 @@ export default function WarrantyRegistration() {
       }
 
       // Step 2: Fallback to legacy Google Script query if not found in database
+      if (!GOOGLE_SCRIPT_URL) {
+        toast.error("No warranty found in the database. The legacy registry is not configured.");
+        return;
+      }
+
       const url = `${GOOGLE_SCRIPT_URL}?action=check&serialNumber=${encodeURIComponent(checkSerialNumber.trim())}`;
 
       const response = await fetch(url);
@@ -86,45 +91,48 @@ export default function WarrantyRegistration() {
     setIsSubmitting(true);
 
     try {
-      const timestamp = new Date().toISOString();
+      const serialNumber = formData.serialNumber.trim();
+      const existingRegistration = await lookupWarrantyBySerial(serialNumber);
+      if (existingRegistration) {
+        toast.error("This serial number is already registered! Each serial number can only be registered once.");
+        return;
+      }
 
-      // Build URL with query parameters
-      const params = new URLSearchParams({
-        timestamp: timestamp,
-        fullName: formData.fullName,
-        email: formData.email,
-        phone: formData.phone,
-        address: formData.address,
-        city: formData.city,
-        postalCode: formData.postalCode,
-        productModel: formData.productModel,
-        serialNumber: formData.serialNumber,
-        purchaseDate: formData.purchaseDate,
-        dealerName: formData.dealerName,
-        dealerLocation: formData.dealerLocation
-      });
-
-      const url = `${GOOGLE_SCRIPT_URL}?${params.toString()}`;
       let googleSheetsSynced = false;
 
-      try {
-        // Check for duplicate by making a fetch request
-        const response = await fetch(url);
-        const result = await response.text();
+      if (GOOGLE_SCRIPT_URL) {
+        const params = new URLSearchParams({
+          timestamp: new Date().toISOString(),
+          fullName: formData.fullName,
+          email: formData.email,
+          phone: formData.phone,
+          address: formData.address,
+          city: formData.city,
+          postalCode: formData.postalCode,
+          productModel: formData.productModel,
+          serialNumber,
+          purchaseDate: formData.purchaseDate,
+          dealerName: formData.dealerName,
+          dealerLocation: formData.dealerLocation,
+        });
 
-        if (result === "DUPLICATE_SERIAL") {
-          toast.error("This serial number is already registered! Each serial number can only be registered once.");
-          setIsSubmitting(false);
-          return;
-        }
+        try {
+          const response = await fetch(`${GOOGLE_SCRIPT_URL}?${params.toString()}`);
+          const result = await response.text();
 
-        if (result.startsWith("Error:")) {
-          console.warn("Google Sheets registry script returned an error:", result);
-        } else {
-          googleSheetsSynced = true;
+          if (result === "DUPLICATE_SERIAL") {
+            toast.error("This serial number is already registered! Each serial number can only be registered once.");
+            return;
+          }
+
+          if (result.startsWith("Error:")) {
+            console.warn("Google Sheets registry script returned an error:", result);
+          } else {
+            googleSheetsSynced = true;
+          }
+        } catch (scriptErr) {
+          console.warn("Google Sheets registry sync failed (likely CORS or ad-blocker blocking Google Apps Script):", scriptErr);
         }
-      } catch (scriptErr) {
-        console.warn("Google Sheets registry sync failed (likely CORS or ad-blocker blocking Google Apps Script):", scriptErr);
       }
 
       // Sync submission to Supabase warranty_registrations table for admin visibility
@@ -136,7 +144,7 @@ export default function WarrantyRegistration() {
         city: formData.city,
         postal_code: formData.postalCode,
         product_model: formData.productModel,
-        serial_number: formData.serialNumber,
+        serial_number: serialNumber,
         purchase_date: formData.purchaseDate,
         dealer_name: formData.dealerName,
         dealer_location: formData.dealerLocation,
@@ -144,6 +152,8 @@ export default function WarrantyRegistration() {
 
       if (googleSheetsSynced) {
         toast.success("Warranty registered successfully! Coverage is now active.");
+      } else if (!GOOGLE_SCRIPT_URL) {
+        toast.success("Warranty registered in the database. Google Sheets sync is not configured.");
       } else {
         toast.success("Warranty registered in database! (Sheet sync pending)");
       }
