@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
-import { Check, Loader2, PanelsTopLeft, Plus, Trash2 } from "lucide-react";
+import { Check, Loader2, PanelsTopLeft, Plus, Trash2, Upload } from "lucide-react";
 import { Button } from "../components/ui/button";
 import { Textarea } from "../components/ui/textarea";
 import { defaultSiteContent, siteContentSections } from "../data/siteContent";
-import { fetchSiteContent, saveSiteContent } from "./adminApi";
+import { fetchSiteContent, saveSiteContent, uploadManagedImage } from "./adminApi";
 import { useSearchParams } from "react-router";
 
 type EditableRow = Record<string, string>;
@@ -35,6 +35,7 @@ export default function AdminContent() {
   const [content, setContent] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [uploadingImageField, setUploadingImageField] = useState<string | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -85,7 +86,7 @@ export default function AdminContent() {
       try {
         if (field.type === "route") {
           if (!value.startsWith("/") || value.startsWith("//")) throw new Error();
-        } else if (field.type === "url" && new URL(value).protocol !== "https:") {
+        } else if ((field.type === "url" || field.type === "image") && new URL(value).protocol !== "https:") {
           throw new Error();
         }
       } catch {
@@ -111,6 +112,20 @@ export default function AdminContent() {
     }
   }
 
+  async function handleImageUpload(fieldKey: string, file: File) {
+    setUploadingImageField(fieldKey);
+    try {
+      const url = await uploadManagedImage(`${activeSlug}-${fieldKey}`, file);
+      setContent((current) => ({ ...current, [fieldKey]: url }));
+      toast.success("Image uploaded. Save Changes to publish it.");
+    } catch (error) {
+      console.error("Failed to upload page image:", error);
+      toast.error(error instanceof Error ? error.message : "Failed to upload page image.");
+    } finally {
+      setUploadingImageField(null);
+    }
+  }
+
   return (
     <div className="space-y-6">
       <div>
@@ -125,6 +140,7 @@ export default function AdminContent() {
           {siteContentSections.map((section) => (
             <button
               key={section.slug}
+              disabled={uploadingImageField !== null}
               onClick={() => {
                 setActiveSlug(section.slug);
                 setSearchParams({ section: section.slug });
@@ -144,7 +160,7 @@ export default function AdminContent() {
         <section className="rounded-lg border bg-white">
           <div className="flex items-center justify-between border-b px-6 py-4">
             <h2 className="text-lg font-semibold text-gray-900">{activeSection.title}</h2>
-            <Button onClick={handleSave} disabled={loading || saving}>
+            <Button onClick={handleSave} disabled={loading || saving || uploadingImageField !== null}>
               {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Check className="h-4 w-4" />}
               Save Changes
             </Button>
@@ -247,7 +263,47 @@ export default function AdminContent() {
                         </Button>
                       </div>
                     );
-                  })() : field.multiline ? (
+                  })() : field.type === "image" ? (
+                    <div className="space-y-3">
+                      <input
+                        type="url"
+                        value={content[field.key] || ""}
+                        onChange={(event) =>
+                          setContent((current) => ({ ...current, [field.key]: event.target.value }))
+                        }
+                        placeholder="https://example.com/image.jpg"
+                        className="h-10 w-full rounded-md border border-gray-300 bg-white px-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      />
+                      <label className="inline-flex cursor-pointer">
+                        <input
+                          type="file"
+                          accept="image/jpeg,image/png,image/webp,image/gif"
+                          className="sr-only"
+                          disabled={uploadingImageField !== null || saving}
+                          onChange={(event) => {
+                            const file = event.currentTarget.files?.[0];
+                            event.currentTarget.value = "";
+                            if (file) void handleImageUpload(field.key, file);
+                          }}
+                        />
+                        <span className="inline-flex h-9 items-center gap-2 rounded-md bg-blue-600 px-3 text-sm font-medium text-white hover:bg-blue-700">
+                          {uploadingImageField === field.key ? (
+                            <Loader2 className="h-4 w-4 animate-spin" />
+                          ) : (
+                            <Upload className="h-4 w-4" />
+                          )}
+                          Upload image
+                        </span>
+                      </label>
+                      {content[field.key] && (
+                        <img
+                          src={content[field.key]}
+                          alt={`${field.label} preview`}
+                          className="h-32 w-full rounded-md border bg-gray-50 object-cover"
+                        />
+                      )}
+                    </div>
+                  ) : field.multiline ? (
                     <Textarea
                       rows={4}
                       value={content[field.key] || ""}

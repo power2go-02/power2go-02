@@ -123,7 +123,7 @@ export default function AdminImages() {
       <div>
         <h1 className="text-2xl font-bold text-gray-900">Website Images</h1>
         <p className="mt-1 text-sm text-gray-500">
-          Replace the logo, homepage hero, and product manual images. Product photos can be changed from Products.
+          Change the logo, homepage hero, and product manuals here. Upload page hero images from Website Content, and product photos from Products.
         </p>
         <p className="mt-1 text-xs text-gray-500">Supported: JPG, PNG, WebP, GIF — maximum 50 MB per image.</p>
       </div>

@@ -4,7 +4,7 @@ export interface SiteContentField {
   key: string;
   label: string;
   multiline?: boolean;
-  type?: "url" | "route";
+  type?: "url" | "route" | "image";
   collection?: {
     itemLabel: string;
     fields: Array<{
@@ -610,7 +610,7 @@ export const siteContentSections: SiteContentSection[] = [
     fields: [
       { key: "title", label: "Page heading" },
       { key: "description", label: "Page introduction", multiline: true },
-      { key: "heroImage", label: "Hero image HTTPS URL", type: "url" },
+      { key: "heroImage", label: "Page hero image", type: "image" },
       { key: "solutionsTitle", label: "Solutions heading" },
       { key: "solutionsDescription", label: "Solutions introduction", multiline: true },
       { key: "benefitsTitle", label: "Benefits heading" },
@@ -625,7 +625,7 @@ export const siteContentSections: SiteContentSection[] = [
     fields: [
       { key: "title", label: "Page heading" },
       { key: "description", label: "Page introduction", multiline: true },
-      { key: "heroImage", label: "Hero image HTTPS URL", type: "url" },
+      { key: "heroImage", label: "Page hero image", type: "image" },
       { key: "warrantyTitle", label: "Warranty section heading" },
       { key: "warrantyDescription", label: "Warranty section text", multiline: true },
       { key: "ctaTitle", label: "Closing section heading" },
@@ -638,7 +638,7 @@ export const siteContentSections: SiteContentSection[] = [
     fields: [
       { key: "title", label: "Page heading" },
       { key: "description", label: "Page introduction", multiline: true },
-      { key: "heroImage", label: "Hero image HTTPS URL", type: "url" },
+      { key: "heroImage", label: "Page hero image", type: "image" },
       { key: "newsletterTitle", label: "Newsletter heading" },
       { key: "newsletterDescription", label: "Newsletter text", multiline: true },
       { key: "allCategoryLabel", label: "All categories option" },
@@ -673,7 +673,7 @@ export const siteContentSections: SiteContentSection[] = [
     fields: [
       { key: "title", label: "Page heading" },
       { key: "description", label: "Page introduction", multiline: true },
-      { key: "heroImage", label: "Hero image HTTPS URL", type: "url" },
+      { key: "heroImage", label: "Page hero image", type: "image" },
       { key: "channelsTitle", label: "Support channels heading" },
       { key: "channelsDescription", label: "Support channels text", multiline: true },
       { key: "resourcesTitle", label: "Resources heading" },
@@ -748,7 +748,7 @@ export const siteContentSections: SiteContentSection[] = [
     fields: [
       { key: "title", label: "Page heading" },
       { key: "description", label: "Page introduction", multiline: true },
-      { key: "heroImage", label: "Hero image HTTPS URL", type: "url" },
+      { key: "heroImage", label: "Page hero image", type: "image" },
       { key: "quickLinksTitle", label: "Quick links heading" },
       { key: "helpTitle", label: "Help section heading" },
       { key: "helpDescription", label: "Help section text", multiline: true },
@@ -760,7 +760,7 @@ export const siteContentSections: SiteContentSection[] = [
     fields: [
       { key: "title", label: "Page heading" },
       { key: "description", label: "Page introduction", multiline: true },
-      { key: "heroImage", label: "Hero image HTTPS URL", type: "url" },
+      { key: "heroImage", label: "Page hero image", type: "image" },
       { key: "warningTitle", label: "Safety warning heading" },
       { key: "warningDescription", label: "Safety warning text", multiline: true },
       { key: "safetyTitle", label: "Safety section heading" },
@@ -777,7 +777,7 @@ export const siteContentSections: SiteContentSection[] = [
     fields: [
       { key: "title", label: "Page heading" },
       { key: "description", label: "Page introduction", multiline: true },
-      { key: "heroImage", label: "Hero image HTTPS URL", type: "url" },
+      { key: "heroImage", label: "Page hero image", type: "image" },
       { key: "ctaTitle", label: "Closing section heading" },
       { key: "ctaDescription", label: "Closing section text", multiline: true },
       { key: "searchPlaceholder", label: "FAQ search placeholder" },
@@ -825,7 +825,7 @@ export const siteContentSections: SiteContentSection[] = [
     fields: [
       { key: "title", label: "Page heading" },
       { key: "description", label: "Page introduction", multiline: true },
-      { key: "heroImage", label: "Hero image HTTPS URL", type: "url" as const },
+      { key: "heroImage", label: "Page hero image", type: "image" as const },
     ],
   })),
   {
@@ -866,7 +866,7 @@ export const siteContentSections: SiteContentSection[] = [
     fields: [
       { key: "title", label: "Page heading" },
       { key: "description", label: "Page introduction", multiline: true },
-      { key: "heroImage", label: "Hero image HTTPS URL", type: "url" },
+      { key: "heroImage", label: "Page hero image", type: "image" },
     ],
   },
   {
@@ -875,7 +875,7 @@ export const siteContentSections: SiteContentSection[] = [
     fields: [
       { key: "title", label: "Page heading" },
       { key: "description", label: "Page introduction", multiline: true },
-      { key: "heroImage", label: "Hero image HTTPS URL", type: "url" },
+      { key: "heroImage", label: "Page hero image", type: "image" },
     ],
   },
 ];
