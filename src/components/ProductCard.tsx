@@ -31,7 +31,7 @@ export function ProductCard({ product }: ProductCardProps) {
       <Link to={`/products/${product.id}`}>
         <div className="relative h-48 sm:h-56 overflow-hidden bg-gradient-to-br from-gray-50 to-gray-100">
           <ImageWithFallback
-            src={Array.isArray(product.image) ? (product.image[1] || product.image[0]) : product.image}
+            src={Array.isArray(product.image) ? (product.image[0] || product.image[1] || "") : product.image}
             alt={product.name}
             className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-[1200ms] ease-out"
           />
