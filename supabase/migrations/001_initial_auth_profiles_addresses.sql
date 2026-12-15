@@ -74,6 +74,16 @@ create trigger on_auth_user_created
   after insert on auth.users
   for each row execute function public.handle_new_user();
 
+-- Backfill users who signed up before this migration was applied.
+insert into public.profiles (id, full_name, email, phone)
+select
+  id,
+  coalesce(raw_user_meta_data ->> 'full_name', ''),
+  coalesce(email, ''),
+  coalesce(raw_user_meta_data ->> 'phone', '')
+from auth.users
+on conflict (id) do nothing;
+
 -- 6. ROW LEVEL SECURITY (RLS)
 -- Users can only access their own profile and addresses.
 alter table public.profiles enable row level security;
@@ -104,3 +114,5 @@ create policy "Users can update own addresses"
 create policy "Users can delete own addresses"
   on public.addresses for delete
   using (auth.uid() = user_id);
+
+notify pgrst, 'reload schema';
